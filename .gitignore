@@ -1,0 +1,4 @@
+*.app/
+*.exe
+*.zip
+.DS_Store
