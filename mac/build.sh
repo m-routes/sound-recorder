@@ -5,16 +5,9 @@ cd "$(dirname "$0")"
 APP="Sound Recorder.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
-# Universal binary: runs on Apple Silicon and Intel Macs.
-TMP=$(mktemp -d)
-for ARCH in arm64 x86_64; do
-  swiftc -O -swift-version 5 -parse-as-library \
-    -target $ARCH-apple-macos14.0 \
-    SoundRecorder.swift -o "$TMP/SoundRecorder-$ARCH"
-done
-lipo -create "$TMP/SoundRecorder-arm64" "$TMP/SoundRecorder-x86_64" \
-  -output "$APP/Contents/MacOS/SoundRecorder"
-rm -rf "$TMP"
+swiftc -O -swift-version 5 -parse-as-library \
+  -target arm64-apple-macos14.0 \
+  SoundRecorder.swift -o "$APP/Contents/MacOS/SoundRecorder"
 cat > "$APP/Contents/Info.plist" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
